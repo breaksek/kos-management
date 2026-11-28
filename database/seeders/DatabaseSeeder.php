@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'name' => 'Pemilik Kos',
                     'phone' => '081234567890',
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make('owner'),
                     'role' => 'owner',
                 ]
             );
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'name' => 'Ageng',
                     'phone' => '081234567891',
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make('ageng'),
                     'role' => 'tenant',
                 ]
             );
@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'name' => 'Arif',
                     'phone' => '081234567892',
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make('arif'),
                     'role' => 'tenant',
                 ]
             );
