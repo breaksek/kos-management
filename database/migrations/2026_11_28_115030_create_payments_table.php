@@ -23,7 +23,7 @@ return new class extends Migration
 
             $table->unsignedTinyInteger('billing_month');
 
-            $table->unsignedSmallInteger('billing_year');
+            $table->year('billing_year');
 
             $table->unsignedBigInteger('amount');
 
