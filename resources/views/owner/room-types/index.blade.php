@@ -1,93 +1,144 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Tipe Kamar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen p-6">
 
-<div class="max-w-6xl mx-auto">
-    <div class="flex justify-between items-center mb-6">
+@extends('layouts.app')
+
+@section('title', 'Tipe Kamar')
+
+@section('content')
+<div class="space-y-6">
+
+    {{-- HEADER --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold">Tipe Kamar</h1>
-            <p class="text-gray-500">Kelola tipe dan fasilitas kamar kos.</p>
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">
+                Tipe Kamar
+            </h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                Kelola tipe kamar dan fasilitas kos.
+            </p>
         </div>
 
         <a href="{{ route('owner.room-types.create') }}"
-           class="bg-blue-600 text-white px-4 py-2 rounded-lg">
-            + Tambah Tipe
+           class="inline-flex justify-center items-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            + Tambah Tipe Kamar
         </a>
     </div>
 
+    {{-- FLASH MESSAGE --}}
     @if(session('success'))
-        <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
+        <div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
             {{ session('success') }}
         </div>
     @endif
 
     @if(session('error'))
-        <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+        <div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             {{ session('error') }}
         </div>
     @endif
 
-    <div class="bg-white rounded-xl shadow overflow-x-auto">
-        <table class="w-full text-left">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="p-4">No</th>
-                    <th class="p-4">Nama Tipe</th>
-                    <th class="p-4">Fasilitas</th>
-                    <th class="p-4">Harga Dasar</th>
-                    <th class="p-4">Jumlah Kamar</th>
-                    <th class="p-4">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($roomTypes as $type)
-                    <tr class="border-t">
-                        <td class="p-4">{{ $roomTypes->firstItem() + $loop->index }}</td>
-                        <td class="p-4 font-semibold">{{ $type->name }}</td>
-                        <td class="p-4">{{ $type->facilities }}</td>
-                        <td class="p-4">
-                            Rp {{ number_format($type->base_price, 0, ',', '.') }}
-                        </td>
-                        <td class="p-4">{{ $type->rooms_count }}</td>
-                        <td class="p-4">
-                            <div class="flex gap-2">
-                                <a href="{{ route('owner.room-types.show', $type) }}"
-                                   class="text-blue-600">Detail</a>
+    {{-- TABLE --}}
+    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden">
 
-                                <a href="{{ route('owner.room-types.edit', $type) }}"
-                                   class="text-amber-600">Edit</a>
+        <div class="p-5 border-b border-gray-200 dark:border-gray-700">
+            <h2 class="font-semibold text-gray-800 dark:text-white">
+                Daftar Tipe Kamar
+            </h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                Total {{ $roomTypes->total() }} tipe kamar
+            </p>
+        </div>
 
-                                <form action="{{ route('owner.room-types.destroy', $type) }}"
-                                      method="POST"
-                                      onsubmit="return confirm('Hapus tipe kamar ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="text-red-600">Hapus</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="p-6 text-center text-gray-500">
-                            Belum ada tipe kamar.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+        @if($roomTypes->count())
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                        <tr>
+                            <th class="px-5 py-3">No.</th>
+                            <th class="px-5 py-3">Nama Tipe</th>
+                            <th class="px-5 py-3">Fasilitas</th>
+                            <th class="px-5 py-3">Harga Dasar</th>
+                            <th class="px-5 py-3">Jumlah Kamar</th>
+                            <th class="px-5 py-3">Aksi</th>
+                        </tr>
+                    </thead>
 
-    <div class="mt-4">
-        {{ $roomTypes->links() }}
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                        @foreach($roomTypes as $roomType)
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                <td class="px-5 py-4 text-gray-500 dark:text-gray-400">
+                                    {{ $roomTypes->firstItem() + $loop->index }}
+                                </td>
+
+                                <td class="px-5 py-4 font-semibold text-gray-800 dark:text-white">
+                                    {{ $roomType->name }}
+                                </td>
+
+                                <td class="px-5 py-4 text-gray-600 dark:text-gray-300">
+                                    <div class="max-w-xs whitespace-pre-line">
+                                        {{ $roomType->facilities }}
+                                    </div>
+                                </td>
+
+                                <td class="px-5 py-4 font-medium text-gray-800 dark:text-white whitespace-nowrap">
+                                    Rp {{ number_format($roomType->base_price, 0, ',', '.') }}
+                                </td>
+
+                                <td class="px-5 py-4">
+                                    <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+                                        {{ $roomType->rooms_count }} kamar
+                                    </span>
+                                </td>
+
+                                <td class="px-5 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <a href="{{ route('owner.room-types.show', $roomType->id) }}"
+                                           class="font-medium text-blue-600 hover:underline">
+                                            Detail
+                                        </a>
+
+                                        <a href="{{ route('owner.room-types.edit', $roomType->id) }}"
+                                           class="font-medium text-amber-600 hover:underline">
+                                            Edit
+                                        </a>
+
+                                        <form action="{{ route('owner.room-types.destroy', $roomType->id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Yakin ingin menghapus tipe kamar ini?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="font-medium text-red-600 hover:underline">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-5">
+                {{ $roomTypes->links() }}
+            </div>
+        @else
+            <div class="p-10 text-center">
+                <h3 class="font-semibold text-gray-800 dark:text-white">
+                    Belum Ada Tipe Kamar
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                    Tambahkan tipe kamar untuk mengelompokkan kamar kos.
+                </p>
+
+                <a href="{{ route('owner.room-types.create') }}"
+                   class="inline-block mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">
+                    Tambah Tipe Kamar
+                </a>
+            </div>
+        @endif
+
     </div>
 </div>
-
-</body>
-</html>
+@endsection

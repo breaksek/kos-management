@@ -1,107 +1,176 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Kamar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen p-6">
 
-<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow">
+@extends('layouts.app')
 
-    <h1 class="text-2xl font-bold mb-6">Tambah Kamar</h1>
+@section('title', 'Tambah Kamar')
 
-    <form action="{{ route('owner.rooms.store') }}"
-          method="POST"
-          enctype="multipart/form-data">
-        @csrf
+@section('content')
+<div class="max-w-3xl mx-auto space-y-6">
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Tipe Kamar</label>
-            <select name="room_type_id" class="w-full border rounded-lg p-3">
-                <option value="">Pilih tipe kamar</option>
-                @foreach($roomTypes as $type)
-                    <option value="{{ $type->id }}"
-                        @selected(old('room_type_id') == $type->id)>
-                        {{ $type->name }}
+    <div>
+        <a href="{{ route('owner.rooms.index') }}"
+           class="text-sm text-blue-600 hover:underline">
+            ← Kembali ke Daftar Kamar
+        </a>
+
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mt-3">
+            Tambah Kamar
+        </h1>
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Masukkan informasi kamar kos yang baru.
+        </p>
+    </div>
+
+    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
+
+        <form action="{{ route('owner.rooms.store') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="space-y-5">
+
+            @csrf
+
+            <div>
+                <label for="room_number" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Nomor Kamar
+                </label>
+
+                <input type="text"
+                       id="room_number"
+                       name="room_number"
+                       value="{{ old('room_number') }}"
+                       placeholder="Contoh: A01"
+                       required
+                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white">
+
+                @error('room_number')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="room_type_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Tipe Kamar
+                </label>
+
+                <select id="room_type_id"
+                        name="room_type_id"
+                        required
+                        class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white">
+
+                    <option value="">-- Pilih Tipe Kamar --</option>
+
+                    @foreach($roomTypes as $roomType)
+                        <option value="{{ $roomType->id }}"
+                                {{ old('room_type_id') == $roomType->id ? 'selected' : '' }}>
+                            {{ $roomType->name }} - Rp {{ number_format($roomType->base_price, 0, ',', '.') }}
+                        </option>
+                    @endforeach
+
+                </select>
+
+                @error('room_type_id')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Harga Sewa (Rp)
+                </label>
+
+                <input type="number"
+                       id="price"
+                       name="price"
+                       value="{{ old('price') }}"
+                       min="0"
+                       step="1"
+                       placeholder="Contoh: 500000"
+                       required
+                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white">
+
+                @error('price')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Status Kamar
+                </label>
+
+                <select id="status"
+                        name="status"
+                        required
+                        class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white">
+
+                    <option value="available" {{ old('status', 'available') === 'available' ? 'selected' : '' }}>
+                        Tersedia
                     </option>
-                @endforeach
-            </select>
-            @error('room_type_id')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Nomor Kamar</label>
-            <input type="text" name="room_number"
-                value="{{ old('room_number') }}"
-                class="w-full border rounded-lg p-3"
-                placeholder="Contoh: A01">
-            @error('room_number')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
+                    <option value="occupied" {{ old('status') === 'occupied' ? 'selected' : '' }}>
+                        Terisi
+                    </option>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Harga Sewa (Rp)</label>
-            <input type="number" name="price"
-                value="{{ old('price') }}"
-                min="0"
-                class="w-full border rounded-lg p-3">
-            @error('price')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
+                    <option value="maintenance" {{ old('status') === 'maintenance' ? 'selected' : '' }}>
+                        Perbaikan
+                    </option>
+                </select>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Status Kamar</label>
-            <select name="status" class="w-full border rounded-lg p-3">
-                <option value="available" @selected(old('status', 'available') == 'available')>Available</option>
-                <option value="occupied" @selected(old('status') == 'occupied')>Occupied</option>
-                <option value="maintenance" @selected(old('status') == 'maintenance')>Maintenance</option>
-            </select>
-            @error('status')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
+                @error('status')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Foto Kamar</label>
-            <input type="file" name="photo"
-                accept="image/jpeg,image/png,image/webp"
-                class="w-full border rounded-lg p-3">
-            <p class="text-gray-500 text-sm mt-1">
-                JPG, PNG, atau WEBP. Maksimal 2 MB.
-            </p>
-            @error('photo')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
+            <div>
+                <label for="photo" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Foto Kamar
+                </label>
 
-        <div class="mb-6">
-            <label class="block mb-2 font-medium">Deskripsi</label>
-            <textarea name="description" rows="4"
-                class="w-full border rounded-lg p-3">{{ old('description') }}</textarea>
-            @error('description')
-                <p class="text-red-600 text-sm">{{ $message }}</p>
-            @enderror
-        </div>
+                <input type="file"
+                       id="photo"
+                       name="photo"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       class="block w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-3 text-gray-800 dark:text-white">
 
-        <div class="flex gap-3">
-            <button type="submit"
-                class="bg-blue-600 text-white px-5 py-2 rounded-lg">
-                Simpan Kamar
-            </button>
+                @error('photo')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
 
-            <a href="{{ route('owner.rooms.index') }}"
-                class="bg-gray-200 px-5 py-2 rounded-lg">
-                Kembali
-            </a>
-        </div>
-    </form>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                    Format JPG, JPEG, PNG, WEBP. Maksimal 2 MB.
+                </p>
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Deskripsi Kamar
+                </label>
+
+                <textarea id="description"
+                          name="description"
+                          rows="4"
+                          placeholder="Masukkan deskripsi kamar..."
+                          class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white">{{ old('description') }}</textarea>
+
+                @error('description')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 border-t border-gray-200 dark:border-gray-700 pt-5">
+                <a href="{{ route('owner.rooms.index') }}"
+                   class="rounded-lg border border-gray-300 dark:border-gray-600 px-5 py-2.5 text-center text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Batal
+                </a>
+
+                <button type="submit"
+                        class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                    Simpan Kamar
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
-
-</body>
-</html>
+@endsection

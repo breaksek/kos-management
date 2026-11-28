@@ -1,68 +1,106 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Tipe Kamar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen p-6">
 
-<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow">
-    <h1 class="text-2xl font-bold mb-6">Tambah Tipe Kamar</h1>
+@extends('layouts.app')
 
-    <form action="{{ route('owner.room-types.store') }}" method="POST">
-        @csrf
+@section('title', 'Tambah Tipe Kamar')
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Nama Tipe Kamar</label>
-            <input type="text" name="name"
-                value="{{ old('name') }}"
-                class="w-full border rounded-lg p-3"
-                placeholder="Contoh: Kamar VIP">
+@section('content')
+<div class="max-w-3xl mx-auto space-y-6">
 
-            @error('name')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+    <div>
+        <a href="{{ route('owner.room-types.index') }}"
+           class="text-sm text-blue-600 hover:underline">
+            ← Kembali ke Tipe Kamar
+        </a>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Fasilitas</label>
-            <textarea name="facilities" rows="4"
-                class="w-full border rounded-lg p-3"
-                placeholder="AC, WiFi, kamar mandi dalam">{{ old('facilities') }}</textarea>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mt-3">
+            Tambah Tipe Kamar
+        </h1>
 
-            @error('facilities')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Masukkan informasi tipe kamar baru.
+        </p>
+    </div>
 
-        <div class="mb-6">
-            <label class="block mb-2 font-medium">Harga Dasar (Rp)</label>
-            <input type="number" name="base_price"
-                value="{{ old('base_price') }}"
-                min="0"
-                class="w-full border rounded-lg p-3"
-                placeholder="Contoh: 1500000">
+    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
 
-            @error('base_price')
-                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+        <form action="{{ route('owner.room-types.store') }}"
+              method="POST"
+              class="space-y-5">
 
-        <div class="flex gap-3">
-            <button type="submit"
-                class="bg-blue-600 text-white px-5 py-2 rounded-lg">
-                Simpan
-            </button>
+            @csrf
 
-            <a href="{{ route('owner.room-types.index') }}"
-                class="bg-gray-200 px-5 py-2 rounded-lg">
-                Kembali
-            </a>
-        </div>
-    </form>
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Nama Tipe Kamar
+                </label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       value="{{ old('name') }}"
+                       placeholder="Contoh: Standard, Deluxe, VIP"
+                       required
+                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">
+
+                @error('name')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="facilities" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Fasilitas
+                </label>
+
+                <textarea id="facilities"
+                          name="facilities"
+                          rows="5"
+                          placeholder="Contoh: AC, WiFi, kamar mandi dalam, lemari"
+                          required
+                          class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">{{ old('facilities') }}</textarea>
+
+                @error('facilities')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                    Tuliskan fasilitas yang tersedia pada tipe kamar ini.
+                </p>
+            </div>
+
+            <div>
+                <label for="base_price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Harga Dasar Kamar (Rp)
+                </label>
+
+                <input type="number"
+                       id="base_price"
+                       name="base_price"
+                       value="{{ old('base_price') }}"
+                       min="0"
+                       step="0.01"
+                       placeholder="Contoh: 500000"
+                       required
+                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">
+
+                @error('base_price')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 border-t border-gray-200 dark:border-gray-700 pt-5">
+                <a href="{{ route('owner.room-types.index') }}"
+                   class="rounded-lg border border-gray-300 dark:border-gray-600 px-5 py-2.5 text-center text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+                    Batal
+                </a>
+
+                <button type="submit"
+                        class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                    Simpan Tipe Kamar
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
-
-</body>
-</html>
+@endsection
