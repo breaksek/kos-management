@@ -1,101 +1,93 @@
-
 @extends('layouts.app')
 
 @section('title', 'Detail Penyewa')
+@section('header', 'Detail Penyewa')
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6">
+<div class="mx-auto max-w-5xl space-y-6">
 
     {{-- HEADER --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
             <a href="{{ route('owner.tenants.index') }}"
-               class="text-sm text-blue-600 hover:underline">
-                ← Kembali ke Daftar Penyewa
+               class="inline-flex items-center gap-1 text-sm font-medium text-blue-400 transition hover:text-blue-300">
+                &larr; Kembali ke Daftar Penyewa
             </a>
-
-            <h1 class="text-2xl font-bold text-gray-800 dark:text-white mt-3">
-                Detail Penyewa
-            </h1>
-
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Informasi lengkap data penyewa kos.
-            </p>
         </div>
 
         <a href="{{ route('owner.tenants.edit', $tenant->id) }}"
-           class="rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-amber-600">
+           class="rounded-xl bg-amber-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-lg shadow-amber-900/30 transition hover:bg-amber-500">
             Edit Penyewa
         </a>
 
     </div>
 
     {{-- PROFIL PENYEWA --}}
-    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
+    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6">
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
 
-            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl font-bold">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600/20 text-2xl font-bold text-blue-400 ring-1 ring-inset ring-blue-500/30">
                 {{ strtoupper(substr($tenant->user->name ?? 'P', 0, 1)) }}
             </div>
 
             <div class="flex-1">
-                <h2 class="text-xl font-bold text-gray-800 dark:text-white">
+                <h2 class="text-xl font-bold text-white">
                     {{ $tenant->user->name ?? '-' }}
                 </h2>
 
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                <p class="mt-1 text-sm text-slate-400">
                     {{ $tenant->user->email ?? '-' }}
                 </p>
             </div>
 
             @if($tenant->status === 'active')
-                <span class="rounded-full bg-green-100 px-4 py-2 text-sm font-medium text-green-700 w-fit">
+                <span class="w-fit rounded-full bg-emerald-500/10 px-3.5 py-1.5 text-sm font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/30">
                     Aktif
                 </span>
             @else
-                <span class="rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 w-fit">
+                <span class="w-fit rounded-full bg-slate-800 px-3.5 py-1.5 text-sm font-medium text-slate-300 ring-1 ring-inset ring-slate-700">
                     Tidak Aktif
                 </span>
             @endif
 
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-7 border-t border-gray-200 dark:border-gray-700 pt-6">
+        <div class="mt-7 grid grid-cols-1 gap-6 border-t border-slate-800 pt-6 sm:grid-cols-2">
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Nomor KTP
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ $tenant->ktp_number }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
-                    Kontak Darurat
+                <p class="text-sm text-slate-400">
+                    Kontak
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ $tenant->emergency_contact }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Tanggal Mulai Menyewa
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ \Carbon\Carbon::parse($tenant->start_date)->format('d F Y') }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Nomor Kamar
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ $tenant->room->room_number ?? '-' }}
                 </p>
             </div>
@@ -105,46 +97,46 @@
     </div>
 
     {{-- INFORMASI KAMAR --}}
-    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
+    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6">
 
-        <h2 class="font-semibold text-gray-800 dark:text-white mb-5">
+        <h2 class="mb-5 font-semibold text-white">
             Informasi Kamar
         </h2>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Nomor Kamar
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ $tenant->room->room_number ?? '-' }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Tipe Kamar
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ $tenant->room->roomType->name ?? '-' }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Harga Sewa
                 </p>
-                <p class="font-semibold text-blue-600 mt-1">
+                <p class="mt-1 font-semibold text-blue-400">
                     Rp {{ number_format($tenant->room->price ?? 0, 0, ',', '.') }}
                 </p>
             </div>
 
             <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <p class="text-sm text-slate-400">
                     Status Kamar
                 </p>
-                <p class="font-semibold text-gray-800 dark:text-white mt-1">
+                <p class="mt-1 font-semibold text-white">
                     {{ ucfirst($tenant->room->status ?? '-') }}
                 </p>
             </div>
@@ -154,14 +146,14 @@
     </div>
 
     {{-- RIWAYAT PEMBAYARAN --}}
-    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden">
+    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
 
-        <div class="p-5 border-b border-gray-200 dark:border-gray-700">
-            <h2 class="font-semibold text-gray-800 dark:text-white">
+        <div class="border-b border-slate-800 p-5">
+            <h2 class="font-semibold text-white">
                 Riwayat Pembayaran
             </h2>
 
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <p class="mt-1 text-sm text-slate-400">
                 Daftar transaksi pembayaran penyewa.
             </p>
         </div>
@@ -169,27 +161,27 @@
         @if($tenant->payments->count())
 
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left">
+                <table class="w-full text-left text-sm">
 
-                    <thead class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                    <thead class="border-b border-slate-800 bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-400">
                         <tr>
-                            <th class="px-5 py-3">No.</th>
-                            <th class="px-5 py-3">Kode Invoice</th>
-                            <th class="px-5 py-3">Periode</th>
-                            <th class="px-5 py-3">Jumlah</th>
-                            <th class="px-5 py-3">Status</th>
+                            <th class="px-5 py-3.5">No.</th>
+                            <th class="px-5 py-3.5">Kode Invoice</th>
+                            <th class="px-5 py-3.5">Periode</th>
+                            <th class="px-5 py-3.5">Jumlah</th>
+                            <th class="px-5 py-3.5">Status</th>
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody class="divide-y divide-slate-800">
 
                         @foreach($tenant->payments as $payment)
                             @php
                                 $paymentColors = [
-                                    'unpaid' => 'bg-red-100 text-red-700',
-                                    'pending_verification' => 'bg-yellow-100 text-yellow-700',
-                                    'paid' => 'bg-green-100 text-green-700',
-                                    'rejected' => 'bg-gray-100 text-gray-700',
+                                    'unpaid' => 'bg-red-500/10 text-red-400 ring-1 ring-inset ring-red-500/30',
+                                    'pending_verification' => 'bg-yellow-500/10 text-yellow-300 ring-1 ring-inset ring-yellow-500/30',
+                                    'paid' => 'bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/30',
+                                    'rejected' => 'bg-slate-800 text-slate-300 ring-1 ring-inset ring-slate-700',
                                 ];
 
                                 $paymentLabels = [
@@ -200,25 +192,25 @@
                                 ];
                             @endphp
 
-                            <tr>
-                                <td class="px-5 py-4 text-gray-500 dark:text-gray-400">
+                            <tr class="transition hover:bg-slate-800/40">
+                                <td class="px-5 py-4 text-slate-400">
                                     {{ $loop->iteration }}
                                 </td>
 
-                                <td class="px-5 py-4 font-medium text-gray-800 dark:text-white">
+                                <td class="px-5 py-4 font-medium text-white">
                                     {{ $payment->invoice_code }}
                                 </td>
 
-                                <td class="px-5 py-4 text-gray-600 dark:text-gray-300">
+                                <td class="px-5 py-4 text-slate-300">
                                     {{ str_pad($payment->billing_month, 2, '0', STR_PAD_LEFT) }}/{{ $payment->billing_year }}
                                 </td>
 
-                                <td class="px-5 py-4 font-medium text-gray-800 dark:text-white whitespace-nowrap">
+                                <td class="whitespace-nowrap px-5 py-4 font-medium text-white">
                                     Rp {{ number_format($payment->amount, 0, ',', '.') }}
                                 </td>
 
                                 <td class="px-5 py-4">
-                                    <span class="rounded-full px-3 py-1 text-xs font-medium {{ $paymentColors[$payment->status] ?? 'bg-gray-100 text-gray-700' }}">
+                                    <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $paymentColors[$payment->status] ?? 'bg-slate-800 text-slate-300' }}">
                                         {{ $paymentLabels[$payment->status] ?? ucfirst($payment->status) }}
                                     </span>
                                 </td>
@@ -230,7 +222,7 @@
             </div>
 
         @else
-            <div class="p-8 text-center text-gray-500 dark:text-gray-400">
+            <div class="p-8 text-center text-slate-400">
                 Belum ada riwayat pembayaran.
             </div>
         @endif

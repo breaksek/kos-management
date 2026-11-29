@@ -1,27 +1,11 @@
-
 @extends('layouts.app')
 
 @section('title', 'Edit Tipe Kamar')
+@section('header', 'Edit Tipe Kamar')
 
 @section('content')
-<div class="max-w-3xl mx-auto space-y-6">
-
-    <div>
-        <a href="{{ route('owner.room-types.index') }}"
-           class="text-sm text-blue-600 hover:underline">
-            ← Kembali ke Tipe Kamar
-        </a>
-
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mt-3">
-            Edit Tipe Kamar
-        </h1>
-
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Perbarui informasi tipe kamar.
-        </p>
-    </div>
-
-    <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6">
+<div class="mx-auto max-w-3xl space-y-6">
+    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6">
 
         <form action="{{ route('owner.room-types.update', $roomType->id) }}"
               method="POST"
@@ -31,8 +15,8 @@
             @method('PUT')
 
             <div>
-                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Nama Tipe Kamar
+                <label for="name" class="mb-2 block text-sm font-medium text-slate-300">
+                    Nama Tipe Kamar <span class="text-red-400">*</span>
                 </label>
 
                 <input type="text"
@@ -40,32 +24,32 @@
                        name="name"
                        value="{{ old('name', $roomType->name) }}"
                        required
-                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
 
                 @error('name')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label for="facilities" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Fasilitas
+                <label for="facilities" class="mb-2 block text-sm font-medium text-slate-300">
+                    Fasilitas <span class="text-red-400">*</span>
                 </label>
 
                 <textarea id="facilities"
                           name="facilities"
                           rows="5"
                           required
-                          class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">{{ old('facilities', $roomType->facilities) }}</textarea>
+                          class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">{{ old('facilities', $roomType->facilities) }}</textarea>
 
                 @error('facilities')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label for="base_price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Harga Dasar Kamar (Rp)
+                <label for="base_price" class="mb-2 block text-sm font-medium text-slate-300">
+                    Harga Dasar Kamar (Rp) <span class="text-red-400">*</span>
                 </label>
 
                 <input type="number"
@@ -75,21 +59,21 @@
                        min="0"
                        step="0.01"
                        required
-                       class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-gray-800 dark:text-white focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
 
                 @error('base_price')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 border-t border-gray-200 dark:border-gray-700 pt-5">
+            <div class="flex flex-col-reverse justify-end gap-3 border-t border-slate-800 pt-5 sm:flex-row">
                 <a href="{{ route('owner.room-types.index') }}"
-                   class="rounded-lg border border-gray-300 dark:border-gray-600 px-5 py-2.5 text-center text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+                   class="rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white">
                     Batal
                 </a>
 
                 <button type="submit"
-                        class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-500">
                     Simpan Perubahan
                 </button>
             </div>

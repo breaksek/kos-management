@@ -1,91 +1,57 @@
 @extends('layouts.app')
 
 @section('title', 'Daftar Pembayaran')
+@section('header', 'Daftar Pembayaran')
 
 @section('content')
 <div class="space-y-6">
 
     {{-- HEADER --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">Daftar Pembayaran</h1>
-            <p class="text-sm text-gray-500 mt-1">
-                Kelola tagihan dan pembayaran penyewa kos.
-            </p>
-        </div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
         <a href="{{ route('owner.payments.create') }}"
-           class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+           class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-500">
             + Buat Tagihan
         </a>
     </div>
 
-    {{-- NOTIFIKASI --}}
-    @if(session('success'))
-        <div class="p-4 rounded-lg bg-green-100 text-green-700">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="p-4 rounded-lg bg-red-100 text-red-700">
-            {{ session('error') }}
-        </div>
-    @endif
-
     {{-- DAFTAR PEMBAYARAN --}}
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
+            <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+                <thead class="bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-400">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Invoice
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Penyewa
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Kamar
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Periode
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Nominal
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">
-                            Status
-                        </th>
-                        <th class="px-6 py-3 text-center text-xs font-semibold text-gray-600 uppercase">
-                            Aksi
-                        </th>
+                        <th class="px-6 py-3.5">Invoice</th>
+                        <th class="px-6 py-3.5">Penyewa</th>
+                        <th class="px-6 py-3.5">Kamar</th>
+                        <th class="px-6 py-3.5">Periode</th>
+                        <th class="px-6 py-3.5">Nominal</th>
+                        <th class="px-6 py-3.5">Status</th>
+                        <th class="px-6 py-3.5 text-center">Aksi</th>
                     </tr>
                 </thead>
 
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody class="divide-y divide-slate-800">
                     @forelse($payments as $payment)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="font-medium text-gray-800">
-                                    {{ $payment->invoice_code }}
-                                </span>
+                        <tr class="transition hover:bg-slate-800/40">
+                            <td class="whitespace-nowrap px-6 py-4 font-medium text-white">
+                                {{ $payment->invoice_code }}
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="font-medium text-gray-800">
+                            <td class="whitespace-nowrap px-6 py-4">
+                                <div class="font-medium text-white">
                                     {{ $payment->tenant->user->name ?? '-' }}
                                 </div>
-                                <div class="text-sm text-gray-500">
+                                <div class="text-xs text-slate-400">
                                     {{ $payment->tenant->user->email ?? '-' }}
                                 </div>
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-700">
+                            <td class="whitespace-nowrap px-6 py-4 text-slate-300">
                                 {{ $payment->room->room_number ?? '-' }}
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-700">
+                            <td class="whitespace-nowrap px-6 py-4 text-slate-300">
                                 {{ \Carbon\Carbon::createFromDate(
                                     $payment->billing_year,
                                     $payment->billing_month,
@@ -93,44 +59,44 @@
                                 )->translatedFormat('F Y') }}
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-800">
+                            <td class="whitespace-nowrap px-6 py-4 font-semibold text-white">
                                 Rp {{ number_format($payment->amount, 0, ',', '.') }}
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="whitespace-nowrap px-6 py-4">
                                 @if($payment->status === 'paid')
-                                    <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-700">
+                                    <span class="inline-flex rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/30">
                                         Lunas
                                     </span>
                                 @elseif($payment->status === 'pending_verification')
-                                    <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700">
+                                    <span class="inline-flex rounded-full bg-yellow-500/10 px-3 py-1 text-xs font-medium text-yellow-300 ring-1 ring-inset ring-yellow-500/30">
                                         Menunggu Verifikasi
                                     </span>
                                 @elseif($payment->status === 'rejected')
-                                    <span class="px-3 py-1 text-xs rounded-full bg-red-100 text-red-700">
+                                    <span class="inline-flex rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400 ring-1 ring-inset ring-red-500/30">
                                         Ditolak
                                     </span>
                                 @else
-                                    <span class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-700">
+                                    <span class="inline-flex rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300 ring-1 ring-inset ring-slate-700">
                                         Belum Dibayar
                                     </span>
                                 @endif
                             </td>
 
-                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                            <td class="whitespace-nowrap px-6 py-4 text-center">
                                 <a href="{{ route('owner.payments.show', $payment) }}"
-                                   class="text-blue-600 hover:text-blue-800 font-medium">
+                                   class="font-medium text-blue-400 transition hover:text-blue-300 hover:underline">
                                     Detail
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-gray-500">
+                            <td colspan="7" class="px-6 py-10 text-center text-slate-400">
                                 Belum ada data pembayaran.
                                 <div class="mt-2">
                                     <a href="{{ route('owner.payments.create') }}"
-                                       class="text-blue-600 hover:underline">
+                                       class="font-medium text-blue-400 hover:text-blue-300 hover:underline">
                                         Buat tagihan pertama
                                     </a>
                                 </div>
@@ -142,7 +108,7 @@
         </div>
 
         @if($payments->hasPages())
-            <div class="px-6 py-4 border-t border-gray-200">
+            <div class="border-t border-slate-800 px-6 py-4">
                 {{ $payments->links() }}
             </div>
         @endif

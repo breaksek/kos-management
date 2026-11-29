@@ -1,41 +1,13 @@
-
 @extends('layouts.app')
 
 @section('title', 'Buat Tagihan')
+@section('header', 'Buat Tagihan')
 
 @section('content')
-<div class="max-w-3xl mx-auto space-y-6">
-
-    {{-- HEADER --}}
-    <div>
-        <a href="{{ route('owner.payments.index') }}"
-           class="text-sm text-blue-600 hover:underline">
-            &larr; Kembali ke Pembayaran
-        </a>
-
-        <h1 class="text-2xl font-bold text-gray-800 mt-3">
-            Buat Tagihan Baru
-        </h1>
-
-        <p class="text-sm text-gray-500 mt-1">
-            Buat tagihan pembayaran untuk penyewa aktif.
-        </p>
-    </div>
-
-    {{-- ERROR VALIDASI --}}
-    @if($errors->any())
-        <div class="p-4 rounded-lg bg-red-100 text-red-700">
-            <p class="font-semibold mb-2">Terdapat kesalahan:</p>
-            <ul class="list-disc pl-5 space-y-1">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+<div class="mx-auto max-w-3xl space-y-6">
 
     {{-- FORM --}}
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6">
         <form action="{{ route('owner.payments.store') }}"
               method="POST"
               class="space-y-5">
@@ -44,52 +16,45 @@
             {{-- PENYEWA --}}
             <div>
                 <label for="tenant_id"
-                       class="block text-sm font-medium text-gray-700 mb-2">
-                    Penyewa <span class="text-red-500">*</span>
+                       class="mb-2 block text-sm font-medium text-slate-300">
+                    Penyewa <span class="text-red-400">*</span>
                 </label>
 
                 <select name="tenant_id"
                         id="tenant_id"
                         required
-                        class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                        class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     <option value="">-- Pilih Penyewa --</option>
 
                     @foreach($tenants as $tenant)
-                        <option value="{{ $tenant->id }}"
-                            {{ old('tenant_id') == $tenant->id ? 'selected' : '' }}>
-                            {{ $tenant->user->name ?? 'Tanpa Nama' }}
-                            - Kamar {{ $tenant->room->room_number ?? '-' }}
+                        <option value="{{ $tenant->id }}" {{ old('tenant_id') == $tenant->id ? 'selected' : '' }}>
+                            {{ $tenant->user->name ?? 'Tanpa Nama' }} - Kamar {{ $tenant->room->room_number ?? '-' }}
                         </option>
                     @endforeach
                 </select>
 
                 @if($tenants->isEmpty())
-                    <p class="text-sm text-red-600 mt-2">
+                    <p class="mt-2 text-sm text-red-400">
                         Belum ada penyewa aktif yang dapat dibuatkan tagihan.
                     </p>
                 @endif
 
                 @error('tenant_id')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             {{-- PERIODE TAGIHAN --}}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
                 <div>
                     <label for="billing_month"
-                           class="block text-sm font-medium text-gray-700 mb-2">
-                        Bulan Tagihan <span class="text-red-500">*</span>
+                           class="mb-2 block text-sm font-medium text-slate-300">
+                        Bulan Tagihan <span class="text-red-400">*</span>
                     </label>
 
-                    <select name="billing_month"
-                            id="billing_month"
-                            required
-                            class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
-                        <option value="">-- Pilih Bulan --</option>
-
-                        @foreach([
+                    @php
+                        $months = [
                             1 => 'Januari',
                             2 => 'Februari',
                             3 => 'Maret',
@@ -101,24 +66,32 @@
                             9 => 'September',
                             10 => 'Oktober',
                             11 => 'November',
-                            12 => 'Desember'
-                        ] as $number => $month)
-                            <option value="{{ $number }}"
-                                {{ old('billing_month', now()->month) == $number ? 'selected' : '' }}>
+                            12 => 'Desember',
+                        ];
+                    @endphp
+
+                    <select name="billing_month"
+                            id="billing_month"
+                            required
+                            class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                        <option value="">-- Pilih Bulan --</option>
+
+                        @foreach($months as $number => $month)
+                            <option value="{{ $number }}" {{ old('billing_month', now()->month) == $number ? 'selected' : '' }}>
                                 {{ $month }}
                             </option>
                         @endforeach
                     </select>
 
                     @error('billing_month')
-                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                        <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div>
                     <label for="billing_year"
-                           class="block text-sm font-medium text-gray-700 mb-2">
-                        Tahun Tagihan <span class="text-red-500">*</span>
+                           class="mb-2 block text-sm font-medium text-slate-300">
+                        Tahun Tagihan <span class="text-red-400">*</span>
                     </label>
 
                     <input type="number"
@@ -128,10 +101,10 @@
                            max="2100"
                            value="{{ old('billing_year', now()->year) }}"
                            required
-                           class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
 
                     @error('billing_year')
-                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                        <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -140,8 +113,8 @@
             {{-- NOMINAL --}}
             <div>
                 <label for="amount"
-                       class="block text-sm font-medium text-gray-700 mb-2">
-                    Nominal Tagihan (Rp) <span class="text-red-500">*</span>
+                       class="mb-2 block text-sm font-medium text-slate-300">
+                    Nominal Tagihan (Rp) <span class="text-red-400">*</span>
                 </label>
 
                 <input type="number"
@@ -152,21 +125,21 @@
                        value="{{ old('amount') }}"
                        placeholder="Contoh: 500000"
                        required
-                       class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
 
-                <p class="text-xs text-gray-500 mt-1">
+                <p class="mt-1.5 text-xs text-slate-400">
                     Masukkan nominal tagihan sesuai harga kamar atau kesepakatan.
                 </p>
 
                 @error('amount')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             {{-- CATATAN --}}
             <div>
                 <label for="notes"
-                       class="block text-sm font-medium text-gray-700 mb-2">
+                       class="mb-2 block text-sm font-medium text-slate-300">
                     Catatan
                 </label>
 
@@ -174,23 +147,23 @@
                           id="notes"
                           rows="4"
                           placeholder="Catatan tambahan untuk tagihan..."
-                          class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">{{ old('notes') }}</textarea>
+                          class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">{{ old('notes') }}</textarea>
 
                 @error('notes')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             {{-- BUTTON --}}
-            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t">
+            <div class="flex flex-col justify-end gap-3 border-t border-slate-800 pt-4 sm:flex-row">
                 <a href="{{ route('owner.payments.index') }}"
-                   class="px-5 py-2.5 text-center rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                   class="rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white">
                     Batal
                 </a>
 
                 <button type="submit"
                         @disabled($tenants->isEmpty())
-                        class="px-5 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50">
                     Simpan Tagihan
                 </button>
             </div>

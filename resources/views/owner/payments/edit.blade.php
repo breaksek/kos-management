@@ -1,51 +1,37 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Tagihan')
+@section('header', 'Edit Tagihan')
 
 @section('content')
-<div class="max-w-3xl mx-auto space-y-6">
+<div class="mx-auto max-w-3xl space-y-6">
 
     <div>
-        <a href="{{ route('owner.payments.show', $payment) }}"
-           class="text-sm text-blue-600 hover:underline">
-            &larr; Kembali ke Detail
-        </a>
-
-        <h1 class="text-2xl font-bold text-gray-800 mt-3">
-            Edit Tagihan
-        </h1>
-
-        <p class="text-sm text-gray-500 mt-1">
+        <p class="mt-1 text-sm text-slate-400">
             {{ $payment->invoice_code }}
         </p>
     </div>
 
-    @if($errors->any())
-        <div class="p-4 rounded-lg bg-red-100 text-red-700">
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6">
 
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <div class="mb-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-800 bg-slate-800/40 p-4 sm:grid-cols-2">
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Penyewa</p>
+                <p class="mt-1 font-semibold text-white">
+                    {{ $payment->tenant->user->name ?? '-' }}
+                </p>
+            </div>
 
-        <div class="mb-5">
-            <p class="text-sm text-gray-500">Penyewa</p>
-            <p class="font-semibold text-gray-800">
-                {{ $payment->tenant->user->name ?? '-' }}
-            </p>
-        </div>
-
-        <div class="mb-5">
-            <p class="text-sm text-gray-500">Periode</p>
-            <p class="font-semibold text-gray-800">
-                {{ \Carbon\Carbon::createFromDate(
-                    $payment->billing_year,
-                    $payment->billing_month,
-                    1
-                )->translatedFormat('F Y') }}
-            </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Periode</p>
+                <p class="mt-1 font-semibold text-white">
+                    {{ \Carbon\Carbon::createFromDate(
+                        $payment->billing_year,
+                        $payment->billing_month,
+                        1
+                    )->translatedFormat('F Y') }}
+                </p>
+            </div>
         </div>
 
         <form action="{{ route('owner.payments.update', $payment) }}"
@@ -56,7 +42,7 @@
 
             <div>
                 <label for="amount"
-                       class="block text-sm font-medium text-gray-700 mb-2">
+                       class="mb-2 block text-sm font-medium text-slate-300">
                     Nominal Tagihan (Rp)
                 </label>
 
@@ -66,37 +52,37 @@
                        min="1"
                        value="{{ old('amount', $payment->amount) }}"
                        required
-                       class="w-full rounded-lg border-gray-300">
+                       class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
 
                 @error('amount')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
                 <label for="notes"
-                       class="block text-sm font-medium text-gray-700 mb-2">
+                       class="mb-2 block text-sm font-medium text-slate-300">
                     Catatan
                 </label>
 
                 <textarea name="notes"
                           id="notes"
                           rows="4"
-                          class="w-full rounded-lg border-gray-300">{{ old('notes', $payment->notes) }}</textarea>
+                          class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">{{ old('notes', $payment->notes) }}</textarea>
 
                 @error('notes')
-                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t">
+            <div class="flex flex-col justify-end gap-3 border-t border-slate-800 pt-4 sm:flex-row">
                 <a href="{{ route('owner.payments.show', $payment) }}"
-                   class="px-5 py-2.5 text-center rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                   class="rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-2.5 text-center text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white">
                     Batal
                 </a>
 
                 <button type="submit"
-                        class="px-5 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-500">
                     Simpan Perubahan
                 </button>
             </div>

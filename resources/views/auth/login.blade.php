@@ -1,58 +1,87 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Manajemen Kos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>Login - Kos Management</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="flex min-h-screen items-center justify-center bg-slate-950 p-4 text-slate-100 antialiased">
 
-<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl shadow-black/40">
 
-    <h1 class="text-2xl font-bold text-center mb-2">
-        Manajemen Kos
-    </h1>
+        {{-- LOGO & HEADER --}}
+        <div class="mb-6 flex flex-col items-center text-center">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-2xl font-bold text-white shadow-lg shadow-blue-600/20">
+                K
+            </div>
 
-    <p class="text-gray-500 text-center mb-6">
-        Silakan masuk ke akun Anda
-    </p>
+            <h1 class="text-2xl font-bold tracking-wide text-white">
+                Kos Management
+            </h1>
 
-    @if ($errors->any())
-        <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4">
-            {{ $errors->first() }}
-        </div>
-    @endif
-
-    <form action="{{ route('login.process') }}" method="POST">
-        @csrf
-
-        <div class="mb-4">
-            <label class="block mb-2 font-medium">Email</label>
-            <input type="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-                class="w-full border rounded-lg p-3"
-                placeholder="nama@email.com">
+            <p class="mt-1 text-sm text-slate-400">
+                Silakan masuk ke akun Anda
+            </p>
         </div>
 
-        <div class="mb-6">
-            <label class="block mb-2 font-medium">Password</label>
-            <input type="password"
-                name="password"
-                required
-                class="w-full border rounded-lg p-3"
-                placeholder="Masukkan password">
-        </div>
+        {{-- PESAN ERROR --}}
+        @if ($errors->any())
+            <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
-        <button type="submit"
-            class="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg font-semibold">
-            Login
-        </button>
-    </form>
+        @if (session('error'))
+            <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                {{ session('error') }}
+            </div>
+        @endif
 
-</div>
+        {{-- FORM LOGIN --}}
+        <form action="{{ route('login.process') }}" method="POST" class="space-y-5">
+            @csrf
+
+            <div>
+                <label for="email" class="mb-2 block text-sm font-medium text-slate-300">
+                    Email
+                </label>
+                <input type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    autofocus
+                    class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    placeholder="nama@email.com">
+            </div>
+
+            <div>
+                <label for="password" class="mb-2 block text-sm font-medium text-slate-300">
+                    Password
+                </label>
+                <input type="password"
+                    id="password"
+                    name="password"
+                    required
+                    class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm text-white placeholder-slate-500 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    placeholder="Masukkan password">
+            </div>
+
+            <button type="submit"
+                class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                Login
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-xs text-slate-500">
+            © {{ date('Y') }} Kos Management. All rights reserved.
+        </p>
+
+    </div>
 
 </body>
 </html>
