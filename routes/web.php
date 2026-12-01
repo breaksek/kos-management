@@ -7,10 +7,16 @@ use App\Http\Controllers\RoomTypeController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\PaymentController;
+use App\Models\Room;
 
 Route::get('/', function () {
-    return redirect()->route('dashboard');
-});
+    $rooms = Room::with('roomType')
+        ->where('status', 'available')
+        ->latest()
+        ->get();
+
+    return view('welcome', compact('rooms'));
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
